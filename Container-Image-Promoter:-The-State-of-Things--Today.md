@@ -1,6 +1,6 @@
 # Overview
 
-Today, there are 2 promoter systems today:
+There are 2 promoter systems today:
 
 1. An internal promotion process promotes (copies) images from
    gcr.io/k8s-image-staging to k8s.gcr.io (which redirects to
