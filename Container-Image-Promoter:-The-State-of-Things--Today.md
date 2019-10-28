@@ -53,7 +53,7 @@ de-duping of data (to make the backup operations fast and to also reduce storage
 costs).
 
 It was decided that the backups should be very simple. To this end, [this
-PR][https://github.com/kubernetes/k8s.io/pull/377] was created. It would most
+PR](https://github.com/kubernetes/k8s.io/pull/377) was created. It would most
 likely run periodically on Prow [as another trusted job][backup-prow-job] (it
 would need write creds to the backup registry, independent of the write creds to
 gcr.io/k8s-artifacts-prod).
