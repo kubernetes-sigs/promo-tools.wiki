@@ -63,6 +63,10 @@ copied over from the backup GCR (for a known-good timestamp) to the prod
 registry by a human who has prod write access (to gcr.io/k8s-artifacts-prod),
 using the [gcrane][gcrane] utility.
 
+The backup scripts/jobs should be tested against the following GCRs:
+- gcr.io/k8s-gcr-backup-test-prod (images could be seeded here to mimic production)
+- gcr.io/k8s-gcr-backup-test-prod-bak (images should be backed up here, using the [backup script][backup-script-pr])
+
 ## Auditing
 
 Design doc: https://docs.google.com/document/d/1LElgTfYB8ZdTsbmESk7Q1lhLaiHVXENwoEL-MHaFwNQ/edit?usp=sharing
@@ -89,6 +93,10 @@ Cloud Run][auditing-implementation].
 
 For additional context, check the REAME.md: (https://github.com/kubernetes-sigs/k8s-container-image-promoter#container-image-promoter)
 
+The [e2e tests][cip-e2e] for the promoter itself run in the following projects:
+- k8s-cip-test-prod
+- k8s-staging-cip-test
+
 [oss-promoter]:https://github.com/kubernetes-sigs/k8s-container-image-promoter
 [oss-promoter-manifest]:https://github.com/kubernetes/k8s.io/tree/master/k8s.gcr.io/manifests
 [pull-k8sio-cip]:https://prow.k8s.io/?job=pull-k8sio-cip
@@ -101,7 +109,9 @@ For additional context, check the REAME.md: (https://github.com/kubernetes-sigs/
 [backup-prow-job]:https://github.com/kubernetes/test-infra/pull/14904
 [gcrane]:https://github.com/google/go-containerregistry/blob/master/cmd/gcrane/README.md
 [backup-gcr-name]:https://github.com/kubernetes/k8s.io/pull/376
+[backup-script-pr]:https://github.com/kubernetes/k8s.io/pull/377
 [pubsub]:https://cloud.google.com/pubsub/
 [auditing-bug]:https://github.com/kubernetes/k8s.io/issues/394
 [auditing-wip-branch]:https://github.com/listx/k8s-container-image-promoter/commit/418e22c44ceb83a000109835e239618badde67a8
 [auditing-implementation]:https://github.com/kubernetes/k8s.io/issues/394#issuecomment-546140122
+[cip-e2e]:https://github.com/kubernetes-sigs/k8s-container-image-promoter/tree/master/test-e2e
