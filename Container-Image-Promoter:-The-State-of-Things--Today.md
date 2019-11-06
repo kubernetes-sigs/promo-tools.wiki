@@ -53,10 +53,10 @@ de-duping of data (to make the backup operations fast and to also reduce storage
 costs).
 
 It was decided that the backups should be very simple. To this end, [this
-PR](https://github.com/kubernetes/k8s.io/pull/377) was created. It would most
+PR](https://github.com/kubernetes/k8s.io/pull/377) was created (and merged!). It would most
 likely run periodically on Prow [as another trusted job][backup-prow-job] (it
 would need write creds to the backup registry, independent of the write creds to
-gcr.io/k8s-artifacts-prod).
+gcr.io/k8s-artifacts-prod). This [backup Prow job PR][backup-prow-job] is currently under review.
 
 The backups would get triggered every hour. To restore a backup, images would be
 copied over from the backup GCR (for a known-good timestamp) to the prod
@@ -66,6 +66,13 @@ using the [gcrane][gcrane] utility.
 The backup scripts/jobs should be tested against the following GCRs:
 - gcr.io/k8s-gcr-backup-test-prod (images could be seeded here to mimic production)
 - gcr.io/k8s-gcr-backup-test-prod-bak (images should be backed up here, using the [backup script][backup-script-pr])
+
+A test needs to be created in order to test the backups, using the above repositories as a test environment. A simple test might be:
+
+0. Wipe gcr.io/k8s-gcr-backup-test-prod-bak (this could use gcrane or use the image deletion function we have in the image promoter library (would require writing a Go binary)).
+1. Seed gcr.io/k8s-gcr-backup-test-prod with up to 100 images selected at random from gcr.io/k8s-artifacts-prod (k8s-artifacts-prod is not that heavy yet so it has less than 100 images). It might make sense to just have 100 known-interesting images (covering edge cases such as manifest lists, Windows images, etc) and to seed these once.
+2. Run backup script to copy all of gcr.io/k8s-gcr-backup-test-prod into gcr.io/k8s-gcr-backup-test-prod-bak.
+3. Check that all of the backed-up images in the backup have a corresponding *matching* entry in gcr.io/k8s-gcr-backup-test-prod.
 
 ## Auditing
 
