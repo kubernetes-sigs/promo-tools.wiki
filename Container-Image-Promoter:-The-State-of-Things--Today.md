@@ -58,6 +58,8 @@ likely run periodically on Prow [as another trusted job][backup-prow-job] (it
 would need write creds to the backup registry, independent of the write creds to
 gcr.io/k8s-artifacts-prod). This [backup Prow job PR][backup-prow-job] is currently under review.
 
+UPDATE: The backup Prow job under review has been reverted because the trusted cluster that it runs on cannot run arbitrary Docker images (by design). And so a new version of the backup script has been submitted for review [here](https://github.com/kubernetes/k8s.io/pull/470). This version does not use the gcrane Docker image, and instead just builds gcrane (which takes a few seconds).
+
 The backups would get triggered every hour. To restore a backup, images would be
 copied over from the backup GCR (for a known-good timestamp) to the prod
 registry by a human who has prod write access (to gcr.io/k8s-artifacts-prod),
