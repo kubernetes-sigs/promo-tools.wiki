@@ -1,3 +1,9 @@
+# UPDATE
+
+Please refer to
+https://github.com/kubernetes/k8s.io/blob/master/k8s.gcr.io/Vanity-Domain-Flip.md
+for the latest updates.
+
 # Overview
 
 There are 2 promoter systems today:
